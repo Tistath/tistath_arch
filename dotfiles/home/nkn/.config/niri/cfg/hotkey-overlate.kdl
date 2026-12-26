@@ -1,0 +1,4 @@
+hotkey-overlay {
+    // 启动时跳过
+    skip-at-startup
+}

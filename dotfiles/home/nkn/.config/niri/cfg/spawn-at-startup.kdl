@@ -1,0 +1,17 @@
+// 壁纸
+spawn-at-startup "swaybg" "-i" "/home/nkn/Pictures/Wallpapers/望晚霞笼城郭-画师JW.jpg" "-m" "fill"
+
+// 状态栏
+spawn-at-startup "waybar"
+
+// 终端及信息显示
+spawn-at-startup "kitty" "-e" "sh" "-c" "fastfetch; exec zsh"
+
+// 输入法
+spawn-at-startup "fcitx5"
+
+// 剪切板
+spawn-at-startup "copyq"
+
+// 消息
+spawn-at-startup "fnott"

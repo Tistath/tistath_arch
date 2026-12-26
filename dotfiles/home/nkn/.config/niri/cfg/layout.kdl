@@ -1,0 +1,34 @@
+layout {
+    // 窗口间距
+    gaps 7
+    always-center-single-column
+    empty-workspace-above-first
+
+    // 调整窗口大小时的可选值
+    preset-column-widths {
+        proportion 0.25
+        proportion 0.5
+        proportion 0.75
+        proportion 1.0
+    }
+
+    preset-window-heights {
+        proportion 0.25
+        proportion 0.5
+        proportion 0.75
+        proportion 1.0
+    }
+
+    // 新窗口默认宽度
+    default-column-width {
+        proportion 0.5;
+    }
+
+    // 鼠标拖动窗口提示框
+    insert-hint {
+        color "#b6c7e780"
+    }
+
+    // 不绘制底色
+    background-color "transparent"
+}

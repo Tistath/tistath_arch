@@ -1,0 +1,9 @@
+layout {
+    center-focused-column "always"
+}
+
+window-rule {
+    focus-ring {
+        off
+    }
+}

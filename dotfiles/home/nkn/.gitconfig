@@ -1,0 +1,39 @@
+[user]
+	# 提交作者名
+	name = Tistath
+	# 提交作者邮箱
+	email = eta_gamma_omega@qq.com
+
+[init]
+	# 默认分支
+	defaultBranch = main
+
+[core]
+	# 默认编辑器
+	editor    = nvim
+	# 提交转LF，检出不转（Linux）
+	autocrlf  = input
+	# 不转义中文文件名
+	quotepath = false
+
+[merge]
+        # 冲突显示（base/ours/theirs）
+        conflictstyle = diff3
+
+[color]
+	# 自动颜色
+	ui = auto
+
+[pull]
+	# pull用merge
+	rebase = false
+
+[push]
+	# 只推当前分支
+	default         = simple
+	# push自动-u
+	autoSetupRemote = true
+
+[fetch]
+	# 自动删远程已删分支
+	prune = true

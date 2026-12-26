@@ -1,0 +1,30 @@
+window-rule {
+    // 圆角大小
+    geometry-corner-radius      12
+
+    // 裁掉超出边框的内容
+    clip-to-geometry            true
+
+    // 不填充背景
+    draw-border-with-background false
+
+    // 聚焦窗口的边框
+    focus-ring {
+        // 宽度
+        width 2.00
+        // 颜色
+        active-color "#b6c7e7" // (catppuccin-mocha-Lavender)
+    }
+    // 标签页颜色
+    tab-indicator {
+        active-color "#b6c7e7"
+    }
+}
+
+// Zen浏览器画中画规则
+window-rule {
+    match app-id=r#"zen-browser$"# title="^Picture-in-Picture$"
+
+    // 设为浮动窗口
+    open-floating true
+}

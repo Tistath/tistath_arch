@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+
+set -e
+
+files=(
+"/usr/share/grub/themes/catppuccin-mocha-grub-theme/"
+"/usr/share/sddm/themes/"
+"/etc/default/grub"
+"/etc/pacman.conf"
+"/etc/sddm.conf"
+"${HOME}/.ssh/config"
+"${HOME}/Documents/cathy_install.sh"
+"${XDG_CONFIG_HOME}/bat/"
+"${XDG_CONFIG_HOME}/copyq/copyq.conf"
+"${XDG_CONFIG_HOME}/fastfetch/"
+"${XDG_CONFIG_HOME}/fcitx5/"
+"${XDG_CONFIG_HOME}/fnott/"
+"${XDG_CONFIG_HOME}/fontconfig/"
+"${XDG_CONFIG_HOME}/fzf/"
+"${XDG_CONFIG_HOME}/htop/"
+"${XDG_CONFIG_HOME}/imv/"
+"${XDG_CONFIG_HOME}/kitty/"
+"${XDG_CONFIG_HOME}/lazygit/"
+"${XDG_CONFIG_HOME}/mpv/"
+"${XDG_CONFIG_HOME}/niri/"
+"${XDG_CONFIG_HOME}/nvim/"
+"${XDG_CONFIG_HOME}/paru/"
+"${XDG_CONFIG_HOME}/swaylock/"
+"${XDG_CONFIG_HOME}/waybar/"
+"${XDG_CONFIG_HOME}/yazi/"
+"${XDG_CONFIG_HOME}/yazi/plugins/zoxide-add.yazi/"
+"${XDG_CONFIG_HOME}/zathura/"
+"${XDG_CONFIG_HOME}/zsh/"
+"${HOME}/.local/bin/"
+"${XDG_DATA_HOME}/fcitx5/rime/default.custom.yaml"
+"${XDG_DATA_HOME}/fcitx5/themes/"
+"${XDG_DATA_HOME}/icons/"
+"${HOME}/.gitconfig"
+"${HOME}/.zprofile"
+"${HOME}/.zshrc"
+)
+
+for file in "${files[@]}"; do
+    mkdir -p ${HOME}/tistath_arch/dotfiles${file} 2>/dev/null
+    rsync -av --delete "${file}" "${HOME}/tistath_arch/dotfiles${file}"
+done
+
+pacman -Qqen > ~/tistath_arch/pkglists/pkglist-official.txt
+pacman -Qqem > ~/tistath_arch/pkglists/pkglist-aur.txt
+
+cd ~/tistath_arch
+git add .
+git diff --staged
+
+read -rp "确认提交？[Y/n] " ans
+ans="${ans:-y}"
+[[ "$ans" =~ ^[Yy]$ ]] || { echo "取消"; exit 1; }
+
+read -rp "commit message(默认'update'): " msg
+msg="${msg:-update}"
+
+git commit -m "${msg}"
+git push -u origin main

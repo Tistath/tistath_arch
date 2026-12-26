@@ -1,0 +1,53 @@
+# 默认启动项。
+GRUB_DEFAULT=0
+
+# 启动菜单倒计时
+GRUB_TIMEOUT='5'
+
+# 发行版名称
+GRUB_DISTRIBUTOR='CachyOS'
+
+# nowatchdog    禁用watchdog
+# nvme_load=YES 加载NVMe
+# splash        启动画面
+# loglevel=3    日志级别
+GRUB_CMDLINE_LINUX_DEFAULT='nowatchdog nvme_load=YES splash loglevel=3'
+
+# 内核参数。
+GRUB_CMDLINE_LINUX=""
+
+
+# 预加载part_gpt和part_msdos
+GRUB_PRELOAD_MODULES="part_gpt part_msdos"
+
+# 超时显示菜单
+GRUB_TIMEOUT_STYLE=menu
+
+# 输入终端console
+GRUB_TERMINAL_INPUT=console
+
+# 自动选择图形终端分辨率
+GRUB_GFXMODE=auto
+
+# 图形模式保留给内核
+GRUB_GFXPAYLOAD_LINUX=keep
+
+# 不生成recovery mode启动项
+GRUB_DISABLE_RECOVERY='true'
+
+# 主题。
+GRUB_THEME="/usr/share/grub/themes/catppuccin-mocha-grub-theme/theme.txt"
+
+# 允许子菜单
+GRUB_DISABLE_SUBMENU='false'
+
+# 不禁止os-prober
+GRUB_DISABLE_OS_PROBER='false'
+
+GRUB_DISABLE_BOOTNEXT='true'
+
+# 不额外指定stock early initrd
+GRUB_EARLY_INITRD_LINUX_STOCK=''
+
+# 默认内核路径
+GRUB_TOP_LEVEL='/boot/vmlinuz-linux-cachyos'

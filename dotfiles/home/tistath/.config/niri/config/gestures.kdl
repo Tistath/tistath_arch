@@ -1,6 +1,0 @@
-gestures {
-        // 热角规则
-        hot-corners {
-                off
-        }
-}

@@ -1,0 +1,26 @@
+{
+    "include": [
+        "modules.jsonc"
+    ],
+    "layer": "top",
+    "position": "bottom",
+    "fixed-center": true,
+    "modules-left": [
+        "custom/left_separator",
+        "tray",
+        "custom/right_separator"
+    ],
+    "modules-center":[
+        "custom/left_separator",
+        "clock#date",
+        "clock",
+        "custom/right_separator"
+    ],
+    "modules-right": [
+        "custom/left_separator",
+        "wireplumber",
+        "battery",
+        "network",
+        "custom/right_separator"
+    ]
+}
