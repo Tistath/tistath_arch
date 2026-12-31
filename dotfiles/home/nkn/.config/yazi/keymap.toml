@@ -1,4 +1,4 @@
 [[mgr.prepend_keymap]]
-on   = ["R", "b"]
-run  = "plugin recycle-bin"
+on = ["R", "b"]
+run = "plugin recycle-bin"
 desc = "Recycle-bin"

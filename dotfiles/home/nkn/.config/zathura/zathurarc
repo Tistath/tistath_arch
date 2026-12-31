@@ -8,11 +8,11 @@ map <C-k> navigate previous
 set scroll-step 120
 
 # 字体
-set font 'JetBrainsMono Nerd Font'
+set font 'Maple Mono NF CN'
 
 # 仅显示文件名
 set window-title-basename true
-set statusbar-basename    true
+set statusbar-basename true
 
 # 使用系统剪切板
 set selection-clipboard clipboard

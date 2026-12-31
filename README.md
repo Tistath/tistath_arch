@@ -6,7 +6,7 @@
     - ./pkglists/pkglist-aur.txt
     - ./pkglists/pkglist-official.txt
 - 安装全流程
-    - ./dotfiles/home/tistath/Documents/arch_install.md
+    - ./dotfiles/home/tistath/Documents/cathy_install.md
 - 配置文件
     - ./dotfiles/
 ## 风格

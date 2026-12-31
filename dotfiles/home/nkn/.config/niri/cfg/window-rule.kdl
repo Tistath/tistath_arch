@@ -25,6 +25,26 @@ window-rule {
 window-rule {
     match app-id=r#"zen-browser$"# title="^Picture-in-Picture$"
 
-    // 设为浮动窗口
+    // 浮动
     open-floating true
+}
+
+// 临时终端
+window-rule {
+    match app-id=r#"tmp-term"#
+
+    // 浮动
+    open-floating true
+
+    // 宽度
+    default-column-width { proportion 0.4; }
+    // 高度
+    default-window-height { proportion 0.52; }
+
+    opacity 0.85
+
+    // 2. 启用 Xray 背景效果，让透明部分直接透出壁纸，忽略下层窗口
+    background-effect {
+        xray true
+    }
 }

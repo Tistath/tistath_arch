@@ -26,5 +26,7 @@ export FZF_DEFAULT_OPTS="
 "
 
 v() {
-    fd --type f --hidden --exclude .git | fzf --multi | xargs -r -n 1 -P 0 sh -c 'setsid -f kitty ${EDITOR} "$1" </dev/null >/dev/null 2>&1' _
+    fd --type f --hidden --exclude .git --print0 |
+    fzf --multi --read0 --print0 |
+    xargs -0 -r -n 1 -P 0 sh -c 'setsid -f kitty ${EDITOR:-nvim} "$1" </dev/null >/dev/null 2>&1' _
 }

@@ -2,13 +2,13 @@
 vim.opt.termguicolors = true
 
 -- 背景
-vim.opt.background    = "dark"
+vim.opt.background = "dark"
 
 -- 启用Nerd Font
-vim.g.have_nerd_font  = true
+vim.g.have_nerd_font = true
 
 -- 光标样式
-vim.opt.guicursor     = "n-v-c-ve-i-ci:block,"
+vim.opt.guicursor = "n-v-c-ve-i-ci:block,"
                       .. "r-cr-o:hor1"
 
 -- 关闭浮窗背景

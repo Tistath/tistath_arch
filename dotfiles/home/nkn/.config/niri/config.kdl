@@ -46,4 +46,4 @@ include         "cfg/animations.kdl"
 include         "cfg/gestures.kdl"
 
 // 全局居中聚焦切换
-// include         "cfg/center-focused-column.kdl"
+include         "cfg/center-focused-column.kdl"

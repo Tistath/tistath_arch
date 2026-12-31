@@ -1,10 +1,6 @@
 input {
     // 键盘
     keyboard {
-        xkb {
-            // 大写锁定改为Ctrl
-            options "ctrl:nocaps"
-        }
         // 长按的延迟
         repeat-delay 190
         // 每秒重复的次数

@@ -3,152 +3,150 @@ binds {
 // 遵循None<Shift<Ctrl，都用完了则最不常用的改为Alt
 
     // 终端
-    Mod+Return allow-inhibiting=false repeat=false cooldown-ms=190 { spawn "kitty"; }
-
+    Mod {
+        release allow-inhibiting=false repeat=false cooldown-ms=190 { spawn "kitty"; }
+    }
+    Mod+return repeat=false cooldown-ms=190 { spawn "kitty" "--class" "tmp-term"; }
     // 火狐浏览器
-    Mod+B       repeat=false cooldown-ms=190 { spawn "zen-browser"; }
+    Mod+B repeat=false cooldown-ms=190 { spawn "zen-browser"; }
 
     // 微信
-    Mod+W       repeat=false cooldown-ms=190 { spawn "wechat-universal"; }
+    Mod+W repeat=false cooldown-ms=190 { spawn "wechat-universal"; }
     // QQ
-    Mod+Shift+W repeat=false cooldown-ms=190 { spawn "linuxqq";          }
+    Mod+Shift+W repeat=false cooldown-ms=190 { spawn "linuxqq"; }
     // QQ音乐
-    Mod+Ctrl+W  repeat=false cooldown-ms=190 { spawn "qqmusic";          }
+    Mod+Ctrl+W  repeat=false cooldown-ms=190 { spawn "qqmusic"; }
 
     // steam
-    Mod+S       repeat=false cooldown-ms=190 { spawn "steam";        }
+    Mod+S repeat=false cooldown-ms=190 { spawn "steam"; }
     // 加速器
     Mod+Shift+S repeat=false cooldown-ms=190 { spawn "watt-toolkit"; }
 
     // 锁屏
-    Mod+D       repeat=false cooldown-ms=190 { spawn "swaylock"; }
+    Mod+D repeat=false cooldown-ms=190 { spawn "swaylock"; }
 
     // 窗口概览
-    Mod+Space       repeat=false { toggle-overview; }
+    Mod+Space repeat=false { toggle-overview; }
 
     // Fn+
     // 增大音量
-    XF86AudioRaiseVolume   allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@"   "0.1+" "-l" "1.0"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+" "-l" "1.0"; }
     // 减小音量
-    XF86AudioLowerVolume   allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@"   "0.1-";            }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
     // 开关静音
-    XF86AudioMute          allow-when-locked=true { spawn "wpctl" "set-mute"   "@DEFAULT_AUDIO_SINK@"   "toggle";          }
+    XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     // 开关麦克风静音
-    XF86AudioMicMute       allow-when-locked=true { spawn "wpctl" "set-mute"   "@DEFAULT_AUDIO_SOURCE@" "toggle";          }
+    XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
     // 播放/暂停
-    XF86AudioPlay          allow-when-locked=true { spawn "playerctl" "play-pause";                                        }
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
     // 停止
-    XF86AudioStop          allow-when-locked=true { spawn "playerctl" "stop";                                              }
+    XF86AudioStop allow-when-locked=true { spawn "playerctl" "stop"; }
     // 上一首
-    XF86AudioPrev          allow-when-locked=true { spawn "playerctl" "previous";                                          }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
     // 下一首
-    XF86AudioNext          allow-when-locked=true { spawn "playerctl" "next";                                              }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
     // 增大亮度
-    XF86MonBrightnessUp    allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%";                }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     // 减小亮度
-    XF86MonBrightnessDown  allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-";                }
+    XF86MonBrightnessDown  allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     // 切换聚焦窗口
-    Mod+H { focus-column-left;  }
+    Mod+H { focus-column-left; }
     Mod+L { focus-column-right; }
-    Mod+K { focus-window-up;    }
-    Mod+J { focus-window-down;  }
+    Mod+K { focus-window-up; }
+    Mod+J { focus-window-down; }
 
     Mod+Home { focus-column-first; }
     Mod+End  { focus-column-last;  }
 
-    Mod+1 { focus-column 1;    }
-    Mod+2 { focus-column 2;    }
-    Mod+3 { focus-column 3;    }
-    Mod+4 { focus-column 4;    }
-    Mod+5 { focus-column 5;    }
-    Mod+6 { focus-column 6;    }
-    Mod+7 { focus-column 7;    }
-    Mod+8 { focus-column 8;    }
-    Mod+9 { focus-column 9;    }
+    Mod+1 { focus-column 1; }
+    Mod+2 { focus-column 2; }
+    Mod+3 { focus-column 3; }
+    Mod+4 { focus-column 4; }
+    Mod+5 { focus-column 5; }
+    Mod+6 { focus-column 6; }
+    Mod+7 { focus-column 7; }
+    Mod+8 { focus-column 8; }
+    Mod+9 { focus-column 9; }
     Mod+0 { focus-column-last; }
 
     // 移动窗口
-    Mod+Shift+H { move-column-left;  }
-    Mod+Shift+L { move-column-right; }
-    Mod+Shift+K { move-window-up;    }
-    Mod+Shift+J { move-window-down;  }
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+L { move-column-right;}
+    Mod+Shift+K { move-window-up; }
+    Mod+Shift+J { move-window-down; }
 
-    Mod+Ctrl+H { move-column-to-first;          }
-    Mod+Ctrl+L { move-column-to-last;           }
+    Mod+Ctrl+H { move-column-to-first; }
+    Mod+Ctrl+L { move-column-to-last; }
 
-    Mod+Shift+O { move-column-to-workspace-up;   }
+    Mod+Shift+O { move-column-to-workspace-up; }
     Mod+Shift+I { move-column-to-workspace-down; }
 
     Mod+Ctrl+Home { move-column-to-first; }
-    Mod+Ctrl+End  { move-column-to-last;  }
+    Mod+Ctrl+End  { move-column-to-last; }
 
-    Mod+Ctrl+1 { move-column-to-workspace 1;  }
-    Mod+Ctrl+2 { move-column-to-workspace 2;  }
-    Mod+Ctrl+3 { move-column-to-workspace 3;  }
-    Mod+Ctrl+4 { move-column-to-workspace 4;  }
-    Mod+Ctrl+5 { move-column-to-workspace 5;  }
-    Mod+Ctrl+6 { move-column-to-workspace 6;  }
-    Mod+Ctrl+7 { move-column-to-workspace 7;  }
-    Mod+Ctrl+8 { move-column-to-workspace 8;  }
-    Mod+Ctrl+9 { move-column-to-workspace 9;  }
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
     Mod+Ctrl+0 { move-column-to-workspace 10; }
 
     // 切换聚焦工作区
-    Mod+O { focus-workspace-up;   }
+    Mod+O { focus-workspace-up; }
     Mod+I { focus-workspace-down; }
 
-    Mod+Shift+1 { focus-workspace 1;  }
-    Mod+Shift+2 { focus-workspace 2;  }
-    Mod+Shift+3 { focus-workspace 3;  }
-    Mod+Shift+4 { focus-workspace 4;  }
-    Mod+Shift+5 { focus-workspace 5;  }
-    Mod+Shift+6 { focus-workspace 6;  }
-    Mod+Shift+7 { focus-workspace 7;  }
-    Mod+Shift+8 { focus-workspace 8;  }
-    Mod+Shift+9 { focus-workspace 9;  }
+    Mod+Shift+1 { focus-workspace 1; }
+    Mod+Shift+2 { focus-workspace 2; }
+    Mod+Shift+3 { focus-workspace 3; }
+    Mod+Shift+4 { focus-workspace 4; }
+    Mod+Shift+5 { focus-workspace 5; }
+    Mod+Shift+6 { focus-workspace 6; }
+    Mod+Shift+7 { focus-workspace 7; }
+    Mod+Shift+8 { focus-workspace 8; }
+    Mod+Shift+9 { focus-workspace 9; }
     Mod+Shift+0 { focus-workspace 10; }
 
     // 移动工作区
-    Mod+Ctrl+O { move-workspace-up;   }
+    Mod+Ctrl+O { move-workspace-up; }
     Mod+Ctrl+I { move-workspace-down; }
 
     // 合并入列
-    Mod+BracketLeft  { consume-or-expel-window-left;  }
+    Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
 
     // 吸入相邻窗口
     Mod+Comma  { consume-window-into-column; }
     // 弹出当前窗口
-    Mod+Period { expel-window-from-column;   }
+    Mod+Period { expel-window-from-column; }
 
     // 调整窗口至预设大小
-    Mod+R       repeat=false { switch-preset-column-width;  }
+    Mod+R repeat=false { switch-preset-column-width; }
     Mod+Shift+R repeat=false { switch-preset-window-height; }
 
     // 最大化窗口
-    Mod+F       repeat=false { maximize-column;          }
+    Mod+F repeat=false { maximize-column; }
     Mod+Alt+F   repeat=false { set-window-height "100%"; }
     Mod+Shift+F repeat=false { maximize-window-to-edges; }
-    Mod+Ctrl+F  repeat=false { fullscreen-window;        }
+    Mod+Ctrl+F  repeat=false { fullscreen-window; }
 
     // 居中当前/所有可见/所有窗口
-    Mod+C       { center-column;          }
+    Mod+C { center-column; }
     Mod+Shift+C { center-visible-columns; }
     Mod+Ctrl+C  { spawn "sed" "-i" "$!b; s|^// ||; t; s|^|// |" ".config/niri/config.kdl"; }
 
     // 调整窗口大小
-    Mod+Minus       { set-column-width  "-12.5%"; }
-    Mod+Equal       { set-column-width  "+12.5%"; }
+    Mod+Minus { set-column-width  "-12.5%"; }
+    Mod+Equal { set-column-width  "+12.5%"; }
     Mod+Shift+Minus { set-window-height "-12.5%"; }
     Mod+Shift+Equal { set-window-height "+12.5%"; }
 
-    // 大小调为一半
-    Mod+E       { set-column-width  "50%";  }
-    Mod+Shift+E { set-window-height "50%"; }
-
     // 开/关浮动模式
-    Mod+V       repeat=false cooldown-ms=190 { toggle-window-floating;                   }
+    Mod+V repeat=false cooldown-ms=190 { toggle-window-floating; }
     // 在浮动/平铺间切换聚焦
     Mod+Shift+V repeat=false cooldown-ms=190 { switch-focus-between-floating-and-tiling; }
 
@@ -156,10 +154,10 @@ binds {
     Mod+Tab repeat=false cooldown-ms=190 { toggle-column-tabbed-display; }
 
     // 截屏
-    Print           repeat=false { screenshot;                          }
-    Shift+Print     repeat=false { screenshot-window;                   }
-    Ctrl+Print      repeat=false { screenshot-screen;                   }
-    Alt+Print       repeat=false { screenshot        show-pointer=true; }
+    Print repeat=false { screenshot; }
+    Shift+Print repeat=false { screenshot-window; }
+    Ctrl+Print repeat=false { screenshot-screen; }
+    Alt+Print repeat=false { screenshot show-pointer=true; }
     Alt+Shift+Print repeat=false { screenshot-window show-pointer=true; }
     Alt+Ctrl+Print  repeat=false { screenshot-screen show-pointer=true; }
 
@@ -167,11 +165,11 @@ binds {
     Mod+Escape repeat=false { toggle-keyboard-shortcuts-inhibit; }
 
     // 关闭窗口
-    Mod+Q allow-inhibiting=false repeat=false cooldown-ms=190 { close-window;       }
+    Mod+Q allow-inhibiting=false repeat=false cooldown-ms=190 { close-window; }
     // 熄屏
-    Mod+Shift+Q                                               { power-off-monitors; }
+    Mod+Shift+Q { power-off-monitors; }
     // 退出niri
-    Mod+Ctrl+Q                                                { quit;               }
+    Mod+Ctrl+Q { quit; }
 }
 
 // 同app窗口切换
@@ -180,8 +178,8 @@ recent-windows {
     debounce-ms 1000
 
     binds {
-        Super+grave       { previous-window; }
-        Super+Shift+grave { next-window    ; }
+        Super+grave { previous-window; }
+        Super+Shift+grave { next-window ; }
     }
     highlight {
         corner-radius 12

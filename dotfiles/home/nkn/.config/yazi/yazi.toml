@@ -1,80 +1,77 @@
 [mgr]
 # 三栏占比
-ratio          = [2, 3, 4]
+ratio = [2, 3, 4]
 
 # 自然排序，不会出现1.md>10.md>2.md
-sort_by        = "natural"
+sort_by = "natural"
 # 排序时区分大小写
 sort_sensitive = true
 # 正向排序
-sort_reverse   = false
+sort_reverse = false
 # 目录优先
 sort_dir_first = true
 # 转写非英文字符
-sort_translit  = true
+sort_translit = true
 
 # 显示文件大小
-linemode       = "size"
+linemode = "size"
 # 显示隐藏文件
-show_hidden    = true
+show_hidden = true
 # 显示符号链接所指
-show_symlink   = true
+show_symlink = true
 
 # 到头时光标上下的文件个数
-scrolloff      = 4
+scrolloff = 4
 
 [preview]
 # 代码预览不换行
-wrap       = "no"
+wrap = "no"
 
 # 缩进大小
-tab_size   = 4 
+tab_size = 4 
 
 # 图片宽度
-max_width  = 853
+max_width = 853
 # 图片高度
 max_height = 1080
 
 [opener]
-nvim     = [
-    { run = 'kitty nvim %s',        desc = "nvim",        orphan = true },
+nvim = [
+  { run = "kitty nvim %s",        desc = "nvim",        orphan = true },
 ]
-browser  = [
-    { run = 'zen-browser %s',       desc = "zen-browser", orphan = true },
+browser = [
+  { run = "zen-browser %s",       desc = "zen-browser", orphan = true },
 ]
-view     = [
-    { run = 'imv %s',               desc = "imv",         orphan = true },
+view = [
+  { run = "imv %s",               desc = "imv",         orphan = true },
 ]
-zathura  = [
-    { run = 'zathura %s',           desc = "zathura",     orphan = true },
+zathura = [
+  { run = "zathura %s",           desc = "zathura",     orphan = true },
 ]
-play     = [
-    { run = 'mpv %s',               desc = "mpv",         orphan = true },
-]
-swaybg   = [
-    { run = 'swaybg -i %s -m fill', desc = "swaybg",      orphan = true },
+swaybg = [
+  { run = "swaybg -i %s -m fill", desc = "swaybg",      orphan = true },
 ]
 sudoedit = [
-    { run = 'kitty sudoedit %s',    desc = "sudoedit",    orphan = true }
+  { run = "kitty sudo -e %s",     desc = "sudoedit",    orphan = true }
 ]
 
 [open]
 rules = [
-    { mime = "text/*",          use = [ "nvim",    "edit",    "browser", "sudoedit", ] },
-    # 图片
-    { mime = "image/*",         use = [ "view",    "browser", "swaybg",              ] },
+  { mime = "text/*",          use = [ "nvim",    "edit",    ] },
+  # 图片
+  { mime = "image/*",         use = [ "view",    "swaybg",  ] },
 
-    # PDF
-    { mime = "application/pdf", use = [ "zathura", "browser",                        ] },
+  # PDF
+  { mime = "application/pdf", use = [ "zathura", ] },
 
-    # 视频
-    { mime = "video/*",         use = [ "play",    "browser",                        ] },
+  # 视频
+  { mime = "video/*",         use = [ "play",    ] },
 
-    # 音频
-    { mime = "audio/*",         use = [ "play",    "browser",                        ] },
+  # 音频
+  { mime = "audio/*",         use = [ "play",    ] },
 
-    # 缺省
-    { mime = "*",               use = [ "nvim",    "browser", "sudoedit",            ] },
+  # 缺省
+  { mime = "*",               use = [ "nvim",    "browser", "sudoedit", ] },
 
 ]
 
@@ -84,12 +81,12 @@ sort_by = "key"
 
 [[plugin.prepend_fetchers]]
 # 显示文件的git状态
-url   = "*"
-run   = "git"
+url = "*"
+run = "git"
 group = "git"
 
 [[plugin.prepend_fetchers]]
 # 显示目录的git状态
-url   = "*/"
-run   = "git"
+url = "*/"
+run = "git"
 group = "git"

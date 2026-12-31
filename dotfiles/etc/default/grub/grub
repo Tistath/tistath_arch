@@ -7,10 +7,7 @@ GRUB_TIMEOUT='5'
 # 发行版名称
 GRUB_DISTRIBUTOR='CachyOS'
 
-# nowatchdog    禁用watchdog
-# nvme_load=YES 加载NVMe
-# splash        启动画面
-# loglevel=3    日志级别
+# 禁用watchdog 加载NVMe 启动画面 日志级别
 GRUB_CMDLINE_LINUX_DEFAULT='nowatchdog nvme_load=YES splash loglevel=3'
 
 # 内核参数。

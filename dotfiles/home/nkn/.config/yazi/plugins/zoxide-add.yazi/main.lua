@@ -1,11 +1,11 @@
 -- 切换目录时添加进zoxide
-local zoxide_add = {}
+local M = {}
 
-function zoxide_add:setup()
+function M:setup()
     ps.sub("cd", function()
         local cwd = cx.active.current.cwd
-        if not cwd then 
-            return 
+        if not cwd then
+            return
         end
         Command("zoxide")
             :arg("add")
@@ -14,4 +14,4 @@ function zoxide_add:setup()
     end)
 end
 
-return zoxide_add
+return M

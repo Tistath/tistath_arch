@@ -28,6 +28,9 @@ require("config.cmdline")
 -- 快捷键
 require("config.keymap")
 
+-- Lsp
+require("config.lsp")
+
 
 -- 加载lazy.nvim
 require("config.lazy")

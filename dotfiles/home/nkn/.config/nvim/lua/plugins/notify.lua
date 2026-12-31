@@ -1,44 +1,40 @@
 -- 通知系统
 return {
-    "rcarriga/nvim-notify",
+  "rcarriga/nvim-notify",
 
-    event  = {
-        "VeryLazy",
+  event = {
+    "VeryLazy",
+  },
+
+  opts = {
+    -- 动画帧率
+    fps = 60,
+
+    -- 消息图标
+    icons = {
+      DEBUG = '',
+      ERROR = '',
+      INFO = '',
+      TRACE = '✎',
+      WARN = '',
     },
 
-    config = function()
-        local notify = require("notify")
+    -- 消息等级：警告
+    level = 3,
 
-        notify.setup({
-            -- 动画帧率
-            fps           = 60,
+    -- 最小宽度
+    minimum_width = 50,
 
-            -- 消息图标
-            icons         = {
-                DEBUG = '',
-                ERROR = '',
-                INFO  = '',
-                TRACE = '✎',
-                WARN  = '',
-            },
+    -- 淡入滑出
+    stages = "fade_in_slide_out",
 
-            -- 消息等级：警告
-            level         = 3,
+    -- 消失ms
+    timeout = 3000,
 
-            -- 最小宽度
-            minimum_width = 50,
+    -- 新消息在底部
+    top_down = false,
 
-            -- 淡入滑出
-            stages        = "fade_in_slide_out",
-
-            -- 消失ms
-            timeout       = 3000,
-
-            -- 新消息在底部
-            top_down      = false,
-
-            -- 样式
-            render        = "wrapped-compact",
-        })
-    end,
+    -- 样式
+    render = "wrapped-compact",
+  },
 }

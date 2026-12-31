@@ -3,6 +3,7 @@ layout {
     gaps 7
     always-center-single-column
     empty-workspace-above-first
+    fullscreen-backdrop-color "#1e1e2e"
 
     // 调整窗口大小时的可选值
     preset-column-widths {

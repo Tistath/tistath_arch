@@ -1,10 +1,7 @@
-image=~/Pictures/Pictures/wallpaper/tistath_desktop.png
-clock
-font=JetBrainsMono Nerd Font
+image=~/Pictures/Wallpapers/望晚霞笼城郭-画师JW.jpg
+font=Maple Mono NF CN
 indicator-radius=120
 indicator-thickness=8
-effect-blur=5x1
-indicator
 
 color=1e1e2e
 bs-hl-color=f5e0dc
