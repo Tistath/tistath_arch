@@ -4,9 +4,6 @@ vim.opt.clipboard = "unnamedplus"
 -- 所有模式启用鼠标
 vim.opt.mouse = 'a'
 
--- 退格可删除缩进、行首尾
-vim.opt.backspace = "indent,eol,start"
-
 -- 把-当作词的一部分
 vim.opt.iskeyword:append('-')
 

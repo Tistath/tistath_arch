@@ -20,6 +20,6 @@ input {
     // 鼠标
     mouse {
         // 鼠标速度
-        accel-speed 0.5
+        accel-speed 0.34
     }
 }

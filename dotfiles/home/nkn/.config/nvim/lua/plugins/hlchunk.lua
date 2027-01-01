@@ -21,10 +21,17 @@ return{
       },
     },
     -- 缩进线
-    blank = {
+    indent = {
       enable = true,
       chars = {
         '>',
+      },
+      -- 空行不显示
+      filter_list = {
+        function(v)
+          local line = vim.fn.getline(v.lnum + 1)
+          return not line:match("^%s*$")
+        end,
       },
     },
   },

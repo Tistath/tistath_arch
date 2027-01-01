@@ -1,3 +1,9 @@
+# 环境变量
+source ${XDG_CONFIG_HOME}/zsh/environment.zsh
+
+# 命令历史
+source ${XDG_CONFIG_HOME}/zsh/history.zsh
+
 # fzf
 source ${XDG_CONFIG_HOME}/zsh/fzf.zsh
 
@@ -30,3 +36,5 @@ source ${XDG_CONFIG_HOME}/zsh/zinit.zsh
 
 # 插件
 source ${XDG_CONFIG_HOME}/zsh/plugins.zsh
+
+unalias zi

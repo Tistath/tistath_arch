@@ -3,10 +3,8 @@ binds {
 // 遵循None<Shift<Ctrl，都用完了则最不常用的改为Alt
 
     // 终端
-    Mod {
-        release allow-inhibiting=false repeat=false cooldown-ms=190 { spawn "kitty"; }
-    }
-    Mod+return repeat=false cooldown-ms=190 { spawn "kitty" "--class" "tmp-term"; }
+    Mod+Return allow-inhibiting=false repeat=false cooldown-ms=190 { spawn "kitty"; }
+    Mod+T repeat=false cooldown-ms=190 { spawn "kitty" "--class" "tmp-term"; }
     // 火狐浏览器
     Mod+B repeat=false cooldown-ms=190 { spawn "zen-browser"; }
 

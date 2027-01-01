@@ -1,0 +1,154 @@
+import QtQuick 2.15
+import QtQuick.Window 2.15
+import QtQuick.Controls 2.15
+import "../assets"
+
+Item {
+  property var user: userField.text
+  property var password: passwordField.text
+  property var session: sessionPanel.session
+  property var inputHeight: Screen.height * 0.032
+  property var inputWidth: Screen.width * 0.16
+  Column {
+    spacing: 8
+    anchors {
+      bottom: parent.bottom
+      left: parent.left
+    }
+    PowerButton {
+      id: powerButton
+    }
+    RebootButton {
+      id: rebootButton
+    }
+    SleepButton {
+      id: sleepButton
+    }
+    z: 5
+  }
+  Column {
+    spacing: 8
+    anchors {
+      bottom: parent.bottom
+      right: parent.right
+    }
+    SessionPanel {
+      id: sessionPanel
+    }
+    z: 5
+  }
+  Column {
+    spacing: 8
+    z: 5
+    width: inputWidth
+    anchors {
+      verticalCenter: parent.verticalCenter
+      horizontalCenter: parent.horizontalCenter
+    }
+    Rectangle {
+      visible: true
+      width: inputHeight * 5.7 ; height: inputHeight * 5.7
+      color: "transparent"
+      Image {
+        source: Qt.resolvedUrl("../assets/face.png")
+        height: parent.width
+        width: parent.width
+      }
+      Image {
+        source: Qt.resolvedUrl("../assets/mask.svg")
+        height: parent.width
+        width: parent.width
+      }
+      anchors {
+        horizontalCenter: parent.horizontalCenter
+      }
+    }
+    UserField {
+      id: userField
+      height: inputHeight
+      width: parent.width
+    }
+    PasswordField {
+      id: passwordField
+      height: inputHeight
+      width: parent.width
+      onAccepted: loginButton.clicked()
+    }
+    Button {
+      id: loginButton
+      height: inputHeight
+      width: parent.width
+      enabled: user != "" && password != "" ? true : false
+      hoverEnabled: true
+      contentItem: Text {
+        id: buttonText
+        renderType: Text.NativeRendering
+        font {
+          family: "Maple Mono NF CN"
+          pointSize: 15
+          bold: true
+        }
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        color: "#11111B"
+        text: "Login"
+      }
+      background: Rectangle {
+        id: buttonBackground
+        color: "#B4BEFE"
+        radius: 3
+      }
+      states: [
+        State {
+          name: "pressed"
+          when: loginButton.down
+          PropertyChanges {
+            target: buttonBackground
+            color: "#A6ADC8"
+          }
+          PropertyChanges {
+            target: buttonText
+          }
+        },
+        State {
+          name: "hovered"
+          when: loginButton.hovered
+          PropertyChanges {
+            target: buttonBackground
+            color: "#A6ADC8"
+          }
+          PropertyChanges {
+            target: buttonText
+          }
+        },
+        State {
+          name: "enabled"
+          when: loginButton.enabled
+          PropertyChanges {
+            target: buttonBackground
+          }
+          PropertyChanges {
+            target: buttonText
+          }
+        }
+      ]
+      transitions: Transition {
+        PropertyAnimation {
+          properties: "color"
+          duration: 300
+        }
+      }
+      onClicked: {
+        sddm.login(user, password, session)
+      }
+    }
+  }
+  Connections {
+    target: sddm
+
+    function onLoginFailed() {
+      passwordField.text = ""
+      passwordField.focus = true
+    }
+  }
+}

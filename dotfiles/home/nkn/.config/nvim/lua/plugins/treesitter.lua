@@ -8,8 +8,20 @@ return {
   build = ":TSUpdate",
 
   opts = {
+    -- 启用高亮
+    highlight = {
+      enable = true,
+      additional_vim_regex_highlighting = false,
+    },
+    -- 按语法折叠
+    fold = {
+      enable = true,
+    },
+  },
+
+  config = function()
     -- 确保安装的parser列表
-    ensure_installed = {
+    local parsers = {
       -- 狭义编程语言
       "c",
       "cpp",
@@ -54,15 +66,8 @@ return {
       -- Git相关
       "gitcommit",
       "gitignore",
-    },
-    -- 启用高亮
-    highlight = {
-      enable = true,
-      additional_vim_regex_highlighting = false,
-    },
-    -- 按语法折叠
-    fold = {
-      enable = true,
-    },
-  },
+    }
+
+    require("nvim-treesitter").install(parsers)
+  end,
 }

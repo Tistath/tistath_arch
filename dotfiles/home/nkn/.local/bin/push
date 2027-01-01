@@ -4,12 +4,12 @@ set -e
 
 files=(
     "/usr/share/grub/themes/catppuccin-mocha-grub-theme/"
-    "/usr/share/sddm/themes/"
+    "/usr/share/sddm/themes/catppuccin-mocha-lavender/"
     "/etc/default/grub"
     "/etc/keyd/default.conf"
     "/etc/pacman.conf"
     "/etc/sddm.conf"
-    "${HOME}/.editconfig"
+    "${HOME}/.editorconfig"
     "${HOME}/.ssh/config"
     "${HOME}/Documents/cathy_install.sh"
     "${XDG_CONFIG_HOME}/bat/"
@@ -36,14 +36,13 @@ files=(
     "${HOME}/.local/bin/"
     "${XDG_DATA_HOME}/fcitx5/rime/default.custom.yaml"
     "${XDG_DATA_HOME}/fcitx5/themes/"
-    "${XDG_DATA_HOME}/icons/"
+    "${HOME}/.icons/"
     "${HOME}/.gitconfig"
     "${HOME}/.zprofile"
     "${HOME}/.zshrc"
 )
 
 for file in "${files[@]}"; do
-    mkdir -p ${HOME}/tistath_arch/dotfiles${file} 2>/dev/null
     rsync -av --delete "${file}" "${HOME}/tistath_arch/dotfiles${file}"
 done
 

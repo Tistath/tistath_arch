@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Catppuccin Mocha lavender
+Type=sddm-theme
+Version=2.1
+MainScript=Main.qml
+Theme-Id=Catppuccin
+Theme-API=2.0
+License=MIT
+QtVersion=6

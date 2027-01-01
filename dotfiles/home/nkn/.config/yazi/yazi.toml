@@ -28,7 +28,7 @@ scrolloff = 4
 wrap = "no"
 
 # 缩进大小
-tab_size = 4 
+tab_size = 4
 
 # 图片宽度
 max_width = 853
@@ -37,41 +37,43 @@ max_height = 1080
 
 [opener]
 nvim = [
-  { run = "kitty nvim %s",        desc = "nvim",        orphan = true },
+  { run = "kitty nvim %s", desc = "nvim", orphan = true },
 ]
 browser = [
-  { run = "zen-browser %s",       desc = "zen-browser", orphan = true },
+  { run = "zen-browser %s", desc = "zen-browser", orphan = true },
 ]
 view = [
-  { run = "imv %s",               desc = "imv",         orphan = true },
+  { run = "imv %s", desc = "imv", orphan = true },
 ]
 zathura = [
-  { run = "zathura %s",           desc = "zathura",     orphan = true },
+  { run = "zathura %s", desc = "zathura", orphan = true },
 ]
 swaybg = [
-  { run = "swaybg -i %s -m fill", desc = "swaybg",      orphan = true },
+  { run = "swaybg -i %s -m fill", desc = "swaybg", orphan = true },
 ]
 sudoedit = [
-  { run = "kitty sudo -e %s",     desc = "sudoedit",    orphan = true }
+  { run = "kitty sudo -e %s", desc = "sudoedit", orphan = true }
 ]
 
 [open]
 rules = [
-  { mime = "text/*",          use = [ "nvim",    "edit",    ] },
+  # 文本
+  { mime = "text/*", use = [ "nvim", "edit", "sudoedit", ] },
+
   # 图片
-  { mime = "image/*",         use = [ "view",    "swaybg",  ] },
+  { mime = "image/*", use = [ "view", "swaybg", "nvim", ] },
 
   # PDF
   { mime = "application/pdf", use = [ "zathura", ] },
 
   # 视频
-  { mime = "video/*",         use = [ "play",    ] },
+  { mime = "video/*", use = [ "play", ] },
 
   # 音频
-  { mime = "audio/*",         use = [ "play",    ] },
+  { mime = "audio/*", use = [ "play", ] },
 
   # 缺省
-  { mime = "*",               use = [ "nvim",    "browser", "sudoedit", ] },
+  { mime = "*", use = [ "nvim", "browser", "sudoedit", ] },
 
 ]
 
